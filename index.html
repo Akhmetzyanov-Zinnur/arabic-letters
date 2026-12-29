@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Арабские буквы</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic&amp;display=swap">
+<body>
+<main>
+<header><svg width="46" height="46" viewBox="0 0 48 48" aria-hidden="true">
+  <path fill="#104d47" d="M2 13Q14 10 24 17Q34 10 46 13V39Q34 36 26 41Q24 43 22 41Q14 36 2 39Z"/>
+  <path fill="#89c6af" d="M5 10Q16 9 24 16Q32 9 43 10V35Q33 34 24 39Q15 34 5 35Z"/>
+  <path fill="#fff9e8" stroke="#14635a" stroke-width="1.7" stroke-linejoin="round" d="M24 14Q18 7 7 6V32Q17 32 24 38Q31 32 41 32V6Q30 7 24 14Z"/>
+  <path fill="#e2efe5" d="M23 14Q17 9 13 9Q19 12 19 20V32L23 36Z"/>
+  <path stroke="#17665b" stroke-width="1.7" d="M24 14V38"/>
+  <path fill="#d59735" d="M31 10Q34 8 37 8V26L34 23L31 27Z"/>
+  <path fill="none" stroke="#388476" stroke-width="1.9" stroke-linecap="round" d="M11 15Q15 16 19 19M11 20Q15 21 19 24M11 25Q14 26 16 27"/>
+</svg><h1>Арабские буквы</h1></header>
+<div id="tabs" role="group" aria-label="Разделы"><button id="lessons" aria-pressed="true">Уроки</button><button id="train" aria-pressed="false">Тренажёр</button></div>
+<div id="trainer" hidden></div>
+<small id="warning" hidden role="status">Хранилище недоступно. Изменения сохраняются только до закрытия страницы.</small><div id="menu"></div>
+<div id="bar" hidden><button id="home">‹ Все уроки</button><strong id="unit"></strong></div>
+<section aria-live="polite"><span id="stage">Буква</span> <strong><span id="current"></span> из <span id="total"></span></strong><progress id="progress" aria-label="Прогресс"></progress></section>
+<div id="quiz" hidden>
+<div id="prompt"></div>
+<div id="choices"></div>
+<p id="feedback" role="status"></p>
+<button class="primary" id="advance" hidden>Дальше →</button>
+</div>
+<div id="words" hidden></div><div id="result" hidden></div>
+<button id="card" aria-expanded="false">
+<span id="glyph" lang="ar" dir="rtl"></span>
+<span id="hint">Нажмите, чтобы узнать название</span>
+<span id="answer" hidden><strong id="name"></strong><span id="forms"></span></span>
+</button>
+<nav><button id="prev">←　Назад</button><button id="next">Далее　→</button></nav>
+</main>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body></html>
+
+
+
+
+
+

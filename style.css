@@ -1,0 +1,128 @@
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#e4f2eb,transparent 65%),#faf8f2;color:#164d47;font:16px "Segoe UI",Arial,sans-serif}
+main{width:min(100% - 32px,450px);margin:auto;min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:clamp(14px,2.8svh,26px);padding:20px 0}
+header,section,nav,#forms{display:flex;align-items:center;gap:12px}
+header{justify-content:center}
+svg{color:#b07d3a}
+h1{font-size:clamp(22px,6vw,28px);letter-spacing:-.7px;margin:0}
+section{font-size:15px;gap:5px}
+progress{flex:1;width:0;margin-left:10px;height:6px;border:0;border-radius:6px;overflow:hidden;background:#d3e4dc;accent-color:#26776b}
+progress::-webkit-progress-bar{background:#d3e4dc}
+progress::-webkit-progress-value{background:#26776b;border-radius:6px}
+button{font:inherit;color:inherit;border:1px solid #cddfd7;background:white;cursor:pointer;touch-action:manipulation}
+#card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;height:clamp(355px,60svh,510px);border-radius:30px;box-shadow:0 14px 38px #174b4210;padding:16px;touch-action:pan-y pinch-zoom;user-select:none}
+#card:before,#card:after{content:"";position:absolute;width:26px;height:26px;border:2px solid #dfc196}
+#card:before{top:17px;left:17px;border-width:2px 0 0 2px;border-radius:16px 0 0}
+#card:after{bottom:17px;right:17px;border-width:0 2px 2px 0;border-radius:0 0 16px}
+[lang=ar]{font-family:"Noto Naskh Arabic","Geeza Pro","Times New Roman",serif;font-weight:400}
+#glyph{font-size:clamp(145px,26svh,226px);line-height:1.25}
+#hint{position:absolute;bottom:12%;font-size:clamp(13px,3.8vw,16px);color:#50716b}
+#answer{width:100%}
+#card[aria-expanded=true] #glyph{font-size:clamp(110px,20svh,170px)}
+#name{font-size:25px}
+#forms{margin:18px 0 8px;padding-top:14px;border-top:1px solid #e4ebe6;gap:0}
+#forms span{flex:1}
+#forms span+span{border-left:1px solid #e4ebe6}
+b{display:block;font-size:44px;line-height:1.45}
+small{color:#50716b}
+nav button{flex:1;border-radius:17px;height:56px;font-weight:600}
+#next{background:#17665b;color:white;border-color:transparent}
+button:disabled{opacity:.45;cursor:default}
+button:active:enabled{transform:scale(.99)}
+@media(max-height:500px) and (orientation:landscape){
+main:has(#card:not([hidden])){width:94%;display:grid;grid-template-columns:40% 57%;grid-template-rows:auto auto auto auto;padding:10px 0;gap:10px}
+#card{grid-area:1/2/5/3;height:94svh;min-height:290px}
+#forms{margin:6px 0;padding-top:4px}
+nav button{font-size:13px}
+}
+
+[hidden]{display:none!important}
+button{border-radius:16px}
+#bar,.lesson{display:flex;align-items:center;justify-content:space-between}
+#home{background:transparent;border:none;padding:10px 0;font-weight:600}
+#menu,#result{display:grid;gap:10px}
+.lesson,.primary,#result button{padding:12px 16px;font-weight:600}
+.lesson{min-height:64px;box-shadow:0 3px 10px #174b4206}
+.lesson small{font-size:13px}
+.lesson:disabled,#choices button:disabled{opacity:1}
+.lesson:disabled{background:#ffffff68;color:#687b76}
+.lesson.active,.primary{background:#17665b;color:white}
+.lesson.active small{color:white}
+#menu p,#feedback,h2,#result p{margin:4px 0;text-align:center}
+#prompt,#result{background:white;border-radius:24px;padding:22px;text-align:center}
+#prompt strong{display:block;font-size:32px;margin-top:12px}
+#prompt [lang]{font-size:90px;line-height:1.35}
+#choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+#choices button{min-height:76px;font-size:19px}
+#choices [lang]{font-size:44px}
+#choices .correct{background:#d9f4e3;border:2px solid #268160}
+#choices .wrong{background:#ffebe4;color:#883923;border-color:#ca7252}
+#feedback{min-height:48px;line-height:48px}
+#feedback [lang]{font-size:28px;vertical-align:middle}
+#advance{width:100%}
+@media(max-height:700px){
+main{gap:9px;padding:10px 0}
+#prompt{padding:10px}
+#prompt [lang]{font-size:62px}
+#choices button{min-height:56px}
+#choices [lang]{font-size:34px}
+#choices{margin:8px 0}
+}
+.summary{display:flex;justify-content:space-around;background:#fff;border-radius:20px;padding:14px 0;text-align:center}
+.summary strong{display:block;font-size:23px}
+.summary small{font-size:13px}
+#menu .lesson{min-height:54px}
+.reset{background:none;border:0;color:#815040;padding:12px}
+#words{display:grid;gap:16px}
+.word{display:grid;gap:26px;padding:44px 10px;border-radius:26px;align-items:center}
+.word b{font-size:76px}
+.word span[lang]{display:flex;justify-content:center;gap:8px}
+.word i{font:normal 34px/1.7 "Noto Naskh Arabic",serif;background:#edf5f1;border-radius:10px;width:16%}
+.hardList{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.hardList span{background:#eff6f3;padding:4px 10px;border-radius:12px}
+.hardList b{font-size:32px}
+#menu .tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tools button{padding:12px 4px;font-size:15px}
+#warning{text-align:center;color:#924a23}
+.tools button:disabled{opacity:1;color:#526960;background:#f4f8f5}
+
+/* Растительная арабеска */
+body{
+  min-height:100svh;
+  background:
+    radial-gradient(ellipse at 50% 35%,#fbfaf4 0%,#fbfaf4c9 36%,transparent 78%),
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22168%22%20height%3D%22216%22%20viewBox%3D%220%200%20168%20216%22%3E%0A%3Cdefs%3E%0A%3Cg%20id%3D%22vine%22%20fill%3D%22none%22%20stroke%3D%22%23247b69%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%3E%0A%3Cpath%20d%3D%22M84%200C84%2054%208%2051%208%20108S84%20162%2084%20216M84%20108C84%2074%2032%2083%2032%20116C32%20145%2071%20144%2067%20121C64%20106%2045%20110%2049%20122Q51%20127%2056%20124M15%2083C39%2048%2075%2056%2073%2078%22%2F%3E%0A%3Cpath%20fill%3D%22%234b9b82%22%20stroke%3D%22none%22%20d%3D%22M84%205Q85%2038%2049%2043Q65%2038%2066%2020Q70%2028%2084%205M20%2080Q38%2051%2059%2063Q47%2062%2045%2073Q39%2065%2020%2080M32%20119Q29%2093%2055%2090Q44%2094%2046%20103Q38%20101%2032%20119M84%20210Q81%20181%2056%20176Q67%20182%2065%20192Q72%20187%2084%20210M8%20109Q7%20139%2038%20151Q23%20140%2028%20132Q18%20133%208%20109%22%2F%3E%0A%3Cpath%20fill%3D%22%23c29342%22%20stroke%3D%22none%22%20d%3D%22M84%20161C52%20159%2049%20144%2049%20144Q68%20145%2072%20132Q82%20140%2084%20161M84%2091Q76%2060%2055%2049Q76%2047%2084%2029Z%22%2F%3E%0A%3C%2Fg%3E%3C%2Fdefs%3E%0A%3Cg%20opacity%3D%22.19%22%3E%3Cuse%20href%3D%22%23vine%22%2F%3E%3Cuse%20href%3D%22%23vine%22%20transform%3D%22translate%28168%200%29%20scale%28-1%201%29%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") center top,
+    linear-gradient(145deg,#d6eee5,#faf6e9 62%,#e6f2ea);
+  background-attachment:fixed;
+}
+
+#tabs{display:flex;background:#e1ede7;border-radius:18px;padding:4px}
+#tabs button{flex:1;padding:12px 0;background:none;border:none;font-weight:600}
+#tabs [aria-pressed=true]{background:white;box-shadow:0 2px 6px #174b4215}
+#trainer,.exercise{display:grid;gap:14px;min-width:0}
+.exercise{background:#fff;border:1px solid #cddfd7;border-radius:24px;padding:20px;text-align:center}
+.exercise h2,.exercise p{margin:0}
+.exercise h2{font-size:21px}
+.exercise p{line-height:1.45;color:#466760}
+.exercise button{padding:12px 6px}
+.exercise .primary:disabled{opacity:1;background:#edf3ef;color:#526960}
+.exercise .tag{font-weight:600;font-size:14px;color:#83612e}
+.tiles,.actions{display:flex;gap:7px;justify-content:center}
+.tiles button,.actions button{flex:1;min-width:0}
+.tiles button,.trainingChoices [lang]{font-size:34px;padding:0;line-height:1.8}
+.tiles button:disabled{opacity:.22}
+.assembled,.exercise .sample{font-size:54px;line-height:1.65;min-height:1.65em;background:#f3f8f5;border-radius:16px}
+.trainingChoices{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.trainingChoices button:disabled{opacity:1}
+.exercise button.good{background:#daf4e4;border-color:#268160}
+.exercise button.bad{background:#ffebe4;border-color:#ca7252}
+.exercise p [lang]{font-size:30px}
+#result .vowel{font-size:76px;line-height:1.85}
+#result .good{background:#daf4e4;border-color:#268160}
+#result .bad{background:#ffebe4;border-color:#ca7252}
+#result .trainingChoices button{padding:14px 2px}
+#result p{line-height:1.5}
+.word{gap:16px;padding:26px 10px}
+.word small{font-size:17px}
+.word b{line-height:1.8}
+.word i{line-height:2.1}
